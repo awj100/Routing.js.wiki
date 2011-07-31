@@ -2,7 +2,7 @@ As of version 0.7, PathJS officially supports the HTML5 History API via pushStat
 
 # Differences with the Hashtag #
 * There is no support for root routes or default routes, as these don't make sense when the URI contains no special characters.  Simply pass the full route around.
-* There is no need to call the Path.listen() method, as you are no longer waiting for events - you will be manually calling them.
+* Rather than calling the `Path.listen()` method, you now call the `Path.history.listen()` method
 * To trigger an event, call the `Path.history.pushState` method, rather than the `history.pushState` method.
 
 # Defining Routes #
@@ -17,8 +17,21 @@ Much like the regular HTML5 History API, to add a new history item to the global
 
     Path.history.pushState(state, title, path);
 
-The `Path.history.pushState` method is analogous to the standard `history.pushState` method, but wraps calls to the PathJS dispatcher.  Using this method, you will
-not need to modify the `window.onpopstate` method.  You can access the history state information the same as if you had manually set the state via `history.pushState`.
+The `Path.history.pushState` method is analogous to the standard `history.pushState` method, but wraps calls to the PathJS dispatcher.  You can access the history state information the same as if you had manually set the state via `history.pushState`.
 
-# Differences #
-Please keep in mind that the functionality provided by `Path.history.pushState` is only available in modern browsers that support the HTML5 History API.
+# Listen Carefully #
+As mentioned above, you now need to call the `Path.history.listen()` method instead of the standard `Path.listen()` method.  Unlike the standard `Path.listen()` method, this method accepts a single boolean parameter, which tells the PathJS library whether or not it should fallback to hashtag support if HTML5 is not supported.
+
+    Path.history.listen(true);  // Yes, please fall back to hashtags if HTML5 is not supported.
+    Path.history.listen(false); // No, do not fall back to hashtags.
+    Path.history.listen();      // This is the same as passing "false".
+
+This new method does several things:
+
+1. Checks to see if HTML5 is supported, and sets the `Path.history.supported` attribute accordingly
+2. Assigns internal methods to the `window.onpopstate` attribute to provide 'back' capabilities
+3. Checks, depending on the `fallback` parameter, whether or not to invoke the hashtag listener and to modify your defined routes to support hashtags.
+
+# Notes #
+* The `Path.history.listen()` method will wrap a call to `Path.listen()` if you want gracefull degredation to Hashtags.  There is no need for you to call it yourself in this case.
+* PathJS only provides wrappers for the HTML5 History API, and as such, the HTML5 support is only available in modern browsers that support the HTML5 History API.
