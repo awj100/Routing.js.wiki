@@ -19,7 +19,7 @@ Much like the regular HTML5 History API, to add a new history item to the global
 
 The `Path.history.pushState` method is analogous to the standard `history.pushState` method, but wraps calls to the PathJS dispatcher.  You can access the history state information the same as if you had manually set the state via `history.pushState`.
 
-# Listen Carefully #
+# Listen Carefully & Graceful Degredation #
 As mentioned above, you now need to call the `Path.history.listen()` method instead of the standard `Path.listen()` method.  Unlike the standard `Path.listen()` method, this method accepts a single boolean parameter, which tells the PathJS library whether or not it should fallback to hashtag support if HTML5 is not supported.
 
     Path.history.listen(true);  // Yes, please fall back to hashtags if HTML5 is not supported.
