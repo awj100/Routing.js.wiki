@@ -6,3 +6,9 @@ PathJS is a simple, lightweight routing library for the browser.  It allows you 
 You can find some tips-and-tricks for integrating external libraries and services at the following links:
 
 * [Integrating Google Analytics](https://github.com/mtrpcic/pathjs/wiki/Integrating-Google-Analytics)
+
+Here are a few examples:
+
+* [Hashtag Basics](http://mtrpcic.github.com/pathjs/hashtag_basic.html)
+* [HTML5 Basics](http://mtrpcic.github.com/pathjs/html5_basic.html)
+* [Advanced Routing](http://mtrpcic.github.com/pathjs/advanced_routing.html)
