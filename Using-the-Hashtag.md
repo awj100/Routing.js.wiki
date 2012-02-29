@@ -56,7 +56,7 @@ The methods are executed first-in-first-out, and if any of them returns false, t
 # Route Parameters #
 What good would a routing system be if it didn't allow you to use parameters? If you provide a route that contains a :token, that token will match anything, as long as the rest of the route matches as well. You can access the parameters inside your methods via the this.params object:
 
-    Path.map("#/users/:name").to(function{
+    Path.map("#/users/:name").to(function(){
         alert("Username: " + this.params['name']);
     });
 
