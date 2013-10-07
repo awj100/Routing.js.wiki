@@ -2,7 +2,7 @@ By default, Google Analytics will use your current URI, and will only be trigger
 
     // Define our update method.
     function updateAnalytics(){   
-        _gaq.push(['_trackPageview', document.location.href]);
+        ga('send', 'pageview', document.location.href);
     }
 
     Path.map("#/users/:id").enter(updateAnalytics).to(function(){
