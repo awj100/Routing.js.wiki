@@ -62,7 +62,7 @@ Routing.map("#/route/:param1/segment/:param2");
 Upon first arrival at this route using the path "#/route/1/segment/2", the `this.params` object will contain two properties.
 
 ```
-params {
+params: {
     "param1": {
         hasChanged: true,
         value: "1"
@@ -77,7 +77,7 @@ params {
 However, if the user then navigates to "#/route/1/segment/3" the `this.params` object will reflect this change.
 
 ```
-params {
+params: {
     "param1": {
         hasChanged: false,
         value: "1"
