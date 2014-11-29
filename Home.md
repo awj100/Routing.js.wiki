@@ -1,7 +1,3 @@
 This documentation is currently a work-in-progress.
 
-1. How to define routes
-2. Route events
-  1. before
-  2. to
-  3. leaving
+The [Getting Started](https://github.com/awj100/Routing.js/wiki/Getting-Started) page should get you up and running, showing you how to define routes, take action when a route is called, defining route parameters and so forth.
