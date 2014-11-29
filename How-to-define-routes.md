@@ -7,7 +7,7 @@ The hashtag("#") forms the bases if defining routes with Routing.js.  It is comp
 #kittens
 ```
 
-# Binding Routes #
+## Binding Routes ##
 Routing.js provides the `Routing` object. It offers several functions, but before we get ahead of ourselves let's just look at defining a route:
 
 ```
@@ -25,7 +25,7 @@ Routing.map("#/my/first/route")
        .to(hello_world);
 ```
 
-# Route Parameters #
+## Route Parameters ##
 What good would a routing system be if it didn't allow you to use parameters? If you provide a route that contains a :token, that token will match anything, as long as the rest of the route matches as well. You can access the parameters inside your methods via the this.params object:
 
 ```
@@ -42,7 +42,7 @@ The above route will match any of the following hrefs:
 #/users/27
 ```
 
-# Optional/Dynamic Routes #
+## Optional/Dynamic Routes ##
 You can define a route that has optional components by wrapping the non-mandatory components in parentheses. Inside your bound method(s), any parameters that were not provided will come back as `undefined`.
 
 ```
@@ -59,7 +59,7 @@ The above route will match both of the following:
 #/users/7  // Your "user_id" parameter will be set to "7".
 ```
 
-# Aspect Oriented Programming #
+## Aspect Oriented Programming ##
 In addition to defining methods that will be executed when a route is activated, you can define methods that will be called before a route is activated, and after a route is left. This can be done via the `before` and `leaving` methods respectively. They work exactly the same as the `to` method:
 
 ```
@@ -78,7 +78,7 @@ Routing.map("#!/hashbang/route")
        .leaving(fade_out);
 ```
 
-# The `before` method and Execution Halting #
+### The `before` method and Execution Halting ###
 In some cases, you may want to perform multiple actions before an action is taken, and depending on their results, cancel the action altogether. For this reason, Routing.js supports multiple `before` actions, which can be assigned individually or as an array:
 
 ```
@@ -117,7 +117,7 @@ Routing.map("#/my/route/:user_id")
        ...
 ```
 
-# The `leaving` method #
+### The `leaving` method ###
 
 Similar to `before`, Routing.js allows the specifying of _a_ method which will be called when a route is being left, _i.e._, when a subsequent route is called. Unlike `before`, `leaving` allows only a singular method to be specified.
 
@@ -127,9 +127,7 @@ Routing.map("#/my/first/route")
        .leaving(do_clearup);
 ```
 
-Unlike the `before` method, `leaving` is _not_ passed the route parameters.
-
-# Global `before` and `leaving` methods #
+### Global `before` and `leaving` methods ###
 
 While it's possible to specify `before` and `leaving` methods on a _per route_ basis, there may be cases where an action should always be taken before or after a route is visited. A typical scenario might involve adding an overlay or mask, or providing some sort of animated transition effect. In such cases, rather than specifying such a method call on every route, it's possible to tell Routing.js that such a method should be called before or after _all_ routes.
 
@@ -145,14 +143,14 @@ As with the route-specific `before` method, the global `before` method also allo
 
 And also, as with the route-specific `before` method, the global `before` method will be passed the route parameters.
 
-# Root Route #
+## Root Route ##
 If a user were to land on your page without a route defined, you can force them to use a root route. This route will be automatically selected on page load:
 
 ```
 Routing.root("#/home");
 ```
 
-# Fallback Method #
+## Fallback Method ##
 If a route somehow ended up in your system without being properly bound to an action, you can specify a _fallback_ method that will be called. This lets you provide instant user feedback if they click an undefined route:
 
 ```
@@ -161,10 +159,10 @@ Routing.fallback(function(){
        });
 ```
 
-# Automatic Dispatching #
+## Automatic Dispatching ##
 If a user gets to your page with an already defined route (for example, the click a referral link with the href of "www.yoursite.com/media#download"), Routing.js will automatically find and execute the appropriate route methods.
 
-# Listen Carefully #
+## Listen Carefully ##
 You can define routes all day long, but if you don't tell us to listen for them, nothing's going to happen. Once you've defined your routes, start the listener up by simply typing:
 
 ```
