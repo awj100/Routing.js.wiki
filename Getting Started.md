@@ -62,32 +62,33 @@ Routing.map("#/route/:param1/segment/:param2");
 Upon first arrival at this route using the path "#/route/1/segment/2", the `this.params` object will contain two properties.
 
 ```
-params: [
-    {
+params {
+    "param1": {
         hasChanged: true,
         value: "1"
     },
-    {
+    "param2": {
         hasChanged: true,
         value: "2"
     }
-]
+}
 ```
 
 However, if the user then navigates to "#/route/1/segment/3" the `this.params` object will reflect this change.
 
 ```
-params: [
-    {
+params {
+    "param1": {
         hasChanged: false,
         value: "1"
     },
-    {
+    "param2": {
         hasChanged: true,
         value: "3"
     }
-]
+}
 ```
+Notice that `param1.hasChanged` is now `false` whereas `param2.hasChanged` shows that it was this parameter which invoked the change in route.
 
 ## Optional/Dynamic Routes ##
 You can define a route that has optional components by wrapping the non-mandatory components in parentheses. Inside your bound method(s), any parameters that were not provided will come back as `undefined`.
