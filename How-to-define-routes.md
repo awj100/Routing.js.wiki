@@ -25,6 +25,40 @@ Routing.map("#/my/first/route")
        .to(hello_world);
 ```
 
+# Route Parameters #
+What good would a routing system be if it didn't allow you to use parameters? If you provide a route that contains a :token, that token will match anything, as long as the rest of the route matches as well. You can access the parameters inside your methods via the this.params object:
+
+```
+Routing.map("#/users/:name")
+       .to(function(){
+           alert("Username: " + this.params['name']);
+       });
+```
+
+The above route will match any of the following hrefs:
+
+```
+#/users/andrew
+#/users/27
+```
+
+# Optional/Dynamic Routes #
+You can define a route that has optional components by wrapping the non-mandatory components in parentheses. Inside your bound method(s), any parameters that were not provided will come back as `undefined`.
+
+```
+Routing.map("#/users(/:user_id)")
+       .to(function(){
+           var user_id = this.params["user_id"] || "Set a default here!";
+       });
+```
+
+The above route will match both of the following:
+
+```
+#/users    // Your "user_id" parameter will be undefined.
+#/users/7  // Your "user_id" parameter will be set to "7".
+```
+
 # Aspect Oriented Programming #
 In addition to defining methods that will be executed when a route is activated, you can define methods that will be called before a route is activated, and after a route is left. This can be done via the `before` and `leaving` methods respectively. They work exactly the same as the `to` method:
 
@@ -70,6 +104,19 @@ Routing.map("#/my/first/route")
 
 The methods are executed first-in-first-out, and if any of them returns false, the execution chain is immediately halted. In the example above, the third `before` method, as well as the actual action, will never get called, because the second one explicitly returns false.
 
+The `before` method will also be passed the route parameters.
+
+```
+Routing.map("#/my/route/:user_id")
+       .before(function() {
+           var user_id = this.params["user_id"];
+           if (user_id == 0) {
+               return false;    // abort this action
+           }
+       })
+       ...
+```
+
 # The `leaving` method #
 
 Similar to `before`, Routing.js allows the specifying of _a_ method which will be called when a route is being left, _i.e._, when a subsequent route is called. Unlike `before`, `leaving` allows only a singular method to be specified.
@@ -79,6 +126,8 @@ Routing.map("#/my/first/route")
        .to(do_page_1)
        .leaving(do_clearup);
 ```
+
+Unlike the `before` method, `leaving` is _not_ passed the route parameters.
 
 # Global `before` and `leaving` methods #
 
@@ -92,39 +141,9 @@ Routing.routes.before(fit_overlay);
 Routing.routes.leaving(do_cleanup);
 ```
 
-# Route Parameters #
-What good would a routing system be if it didn't allow you to use parameters? If you provide a route that contains a :token, that token will match anything, as long as the rest of the route matches as well. You can access the parameters inside your methods via the this.params object:
+As with the route-specific `before` method, the global `before` method also allows the specifying or chaining of multiple methods. Similarly, as with the route-specific `leaving` method, the global `leaving` method allows only a single method to be specified.
 
-```
-Routing.map("#/users/:name")
-       .to(function(){
-           alert("Username: " + this.params['name']);
-       });
-```
-
-The above route will match any of the following hrefs:
-
-```
-#/users/andrew
-#/users/27
-```
-
-# Optional/Dynamic Routes #
-You can define a route that has optional components by wrapping the non-mandatory components in parentheses. Inside your bound method(s), any parameters that were not provided will come back as `undefined`.
-
-```
-Routing.map("#/users(/:user_id)")
-       .to(function(){
-           var user_id = this.params["user_id"] || "Set a default here!";
-       });
-```
-
-The above route will match both of the following:
-
-```
-#/users    // Your "user_id" parameter will be undefined.
-#/users/7  // Your "user_id" parameter will be set to "7".
-```
+And also, as with the route-specific `before` method, the global `before` method will be passed the route parameters.
 
 # Root Route #
 If a user were to land on your page without a route defined, you can force them to use a root route. This route will be automatically selected on page load:
