@@ -30,7 +30,13 @@ What good would a routing system be if it didn't allow you to use parameters? If
 ```
 Routing.map("#/users/:name")
        .to(function(){
-           alert("Username: " + this.params['name']);
+           alert("Username: " + this.params['name'].value);
+       });
+
+// or alternatively
+Routing.map("#/users/:name")
+       .to(function(){
+           alert("Username: " + this.params.name.value);
        });
 ```
 
@@ -41,13 +47,58 @@ The above route will match any of the following hrefs:
 #/users/27
 ```
 
+### The `param` object ###
+Each property on the `this.params` object is itself an object with the following properties:
+
+* `value`: this is a string value containing the parameter segment as it appeared in the URL.
+* `hasChanged`: A boolean property indicating whether this parameter has changed its value since the previous route. This will always be `true` if the route has changed, but in instances where the route is the same but with a modified parameter(s), this property reflects whether this parameter has been modified.
+
+For example, consider the following route
+
+```
+Routing.map("#/route/:param1/segment/:param2");
+```
+
+Upon first arrival at this route using the path "#/route/1/segment/2", the `this.params` object will contain two properties.
+
+```
+params: [
+    {
+        hasChanged: true,
+        value: "1"
+    },
+    {
+        hasChanged: true,
+        value: "2"
+    }
+]
+```
+
+However, if the user then navigates to "#/route/1/segment/3" the `this.params` object will reflect this change.
+
+```
+params: [
+    {
+        hasChanged: false,
+        value: "1"
+    },
+    {
+        hasChanged: true,
+        value: "3"
+    }
+]
+```
+
 ## Optional/Dynamic Routes ##
 You can define a route that has optional components by wrapping the non-mandatory components in parentheses. Inside your bound method(s), any parameters that were not provided will come back as `undefined`.
 
 ```
 Routing.map("#/users(/:user_id)")
        .to(function(){
-           var user_id = this.params["user_id"] || "Set a default here!";
+           var user_id = 0; // set a default here
+           if (typeof (this.params["user_id"]) !== "undefined") {
+               user_id = this.params["user_id"].value;
+           }
        });
 ```
 
