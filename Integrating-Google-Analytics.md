@@ -1,10 +1,14 @@
-By default, Google Analytics will use your current URI, and will only be triggered upon page load.  This isn't ideal for applications that provide client-side routing with libraries like PathJS.  To update your Google Analytics when different actions are hit via PathJS, you can use the following code:
+By default, Google Analytics will use your current URI, and will only be triggered upon page load.  This isn't ideal for applications that provide client-side routing with libraries like Routing.js.  To update your Google Analytics when different actions are hit via Routing.js, you can use the following code:
 
-    // Define our update method.
-    function updateAnalytics(){   
-        ga('send', 'pageview', document.location.href);
-    }
+```
+// Define our update method.
+function updateAnalytics(){   
+    ga('send', 'pageview', document.location.href);
+}
 
-    Path.map("#/users/:id").enter(updateAnalytics).to(function(){
-        // Code here
-    });
+Routing.map("#/users/:id")
+       .before(updateAnalytics)
+       .to(function(){
+           // Code here
+        });
+```
