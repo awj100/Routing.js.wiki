@@ -1,4 +1,3 @@
-# Getting Started #
 The hashtag("#") forms the bases if defining routes with Routing.js.  It is compatible with all modern browsers, and even some that are not-so-modern.  To get started, all you need to do is define a route.  A route can be any string prepended with a hash, such as:a
 
 ```
