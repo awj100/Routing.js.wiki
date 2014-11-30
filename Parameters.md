@@ -1,6 +1,40 @@
+### Specifying a parameter ###
+
+Parameters are mandatory segments of a URL, _i.e._ a corresponding value _must_ be present in the URL.
+
+Routing.js allows parameters to be specified by a preceding `:`:
+
+```
+Routing.map("#!/users/:name")
+       .to(...);
+```
+The above example will match any of the following routes
+```
+#!/users/andrew    // name = "andrew"
+#!/users/27        // name = "27"
+```
+
+### Optional Parameters ###
+
+Optional parameters are non-mandatory segments of a URL, _i.e._ a corresponding value _may or may not_ be present in the URL.
+
+Routing.js allows optional parameters to be specified similar to mandatory parameters, but wrapped in parentheses:
+
+```
+Routing.map("#!/users(/:name)")
+       .to(...);
+```
+The above example will match any of the following routes
+
+```
+#!/users
+#!/users/andrew    // name = "andrew"
+#!/users/27        // name = "27"
+```
+
 ### Retrieving a parameter ###
 
-Each parameter exists as a property of the `params` object, and can thus be obtained using
+Each parameter exists as a property of the `params` object, and can consequently be obtained using
 
 ```
 var my_param = this.params["param-name"];
@@ -20,10 +54,10 @@ Each property on the `params` object is itself an object with the following prop
 For example, consider the following route
 
 ```
-Routing.map("#/route/:param1/segment/:param2");
+Routing.map("#!/route/:param1/segment/:param2");
 ```
 
-Upon first arrival at this route using the path "#/route/1/segment/2", the `this.params` object will contain two properties.
+Upon first arrival at this route using the path "#!/route/1/segment/2", the `params` object will contain two properties.
 
 ```
 params: {
@@ -38,7 +72,7 @@ params: {
 }
 ```
 
-However, if the user then navigates to "#/route/1/segment/3" the `this.params` object will reflect this change.
+However, if the user then navigates to "#!/route/1/segment/3" the `params` object will reflect this change.
 
 ```
 params: {
@@ -54,7 +88,7 @@ params: {
 ```
 Notice that `param1.hasChanged` is now `false` whereas `param2.hasChanged` shows that it was this parameter which invoked the change in route.
 
-### Optional Parameters ###
+#### Retrieving Optional Parameters ####
 Special consideration must be given to optional parameters. If not specified in the URL then no corresponding parameter object will be present. In such a case, 
 ```
 var my_param = this.params.myOptionalParam;
