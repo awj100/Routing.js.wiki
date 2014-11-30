@@ -43,6 +43,7 @@ or, if the parameter name meets the [requirements of a JavaScript property name]
 ```
 var my_param = this.params.myParam;
 ```
+[Also, read the section on [retrieving optional parameters](https://github.com/awj100/Routing.js/wiki/Parameters#retrieving-optional-parameters).]
 
 ### The `param` object ###
 
