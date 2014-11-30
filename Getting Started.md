@@ -11,7 +11,7 @@ Routing.js provides the `Routing` object. It offers several functions, but befor
 
 ```
 // Use an anonymous function
-Routing.map("#/my/first/route")
+Routing.map("#!/my/first/route")
        .to(function(){
            alert("Hello, World!");
        });
@@ -20,7 +20,7 @@ Routing.map("#/my/first/route")
 function hello_world(){
     alert("Hello, World!");
 }
-Routing.map("#/my/first/route")
+Routing.map("#!/my/first/route")
        .to(hello_world);
 ```
 
@@ -28,13 +28,13 @@ Routing.map("#/my/first/route")
 What good would a routing system be if it didn't allow you to use parameters? If you provide a route that contains a :token, that token will match anything, as long as the rest of the route matches as well. You can access the parameters inside your methods via the this.params object:
 
 ```
-Routing.map("#/users/:name")
+Routing.map("#!/users/:name")
        .to(function(){
            alert("Username: " + this.params['name'].value);
        });
 
 // or alternatively
-Routing.map("#/users/:name")
+Routing.map("#!/users/:name")
        .to(function(){
            alert("Username: " + this.params.name.value);
        });
@@ -43,79 +43,19 @@ Routing.map("#/users/:name")
 The above route will match any of the following hrefs:
 
 ```
-#/users/andrew
-#/users/27
+#!/users/andrew
+#!/users/27
 ```
 
-### The `param` object ###
-Each property on the `this.params` object is itself an object with the following properties:
+Route parameters can be tremendously useful but should be used with care. More details of how to use parameters with Routing.js can be found [on this page](https://github.com/awj100/Routing.js/wiki/Parameters).
 
-* `value`: this is a string value containing the parameter segment as it appeared in the URL.
-* `hasChanged`: A boolean property indicating whether this parameter has changed its value since the previous route. This will always be `true` if the route has changed, but in instances where the route is the same but with a modified parameter(s), this property reflects whether this parameter has been modified.
-
-For example, consider the following route
-
-```
-Routing.map("#/route/:param1/segment/:param2");
-```
-
-Upon first arrival at this route using the path "#/route/1/segment/2", the `this.params` object will contain two properties.
-
-```
-params: {
-    "param1": {
-        hasChanged: true,
-        value: "1"
-    },
-    "param2": {
-        hasChanged: true,
-        value: "2"
-    }
-}
-```
-
-However, if the user then navigates to "#/route/1/segment/3" the `this.params` object will reflect this change.
-
-```
-params: {
-    "param1": {
-        hasChanged: false,
-        value: "1"
-    },
-    "param2": {
-        hasChanged: true,
-        value: "3"
-    }
-}
-```
-Notice that `param1.hasChanged` is now `false` whereas `param2.hasChanged` shows that it was this parameter which invoked the change in route.
-
-## Optional/Dynamic Routes ##
-You can define a route that has optional components by wrapping the non-mandatory components in parentheses. Inside your bound method(s), any parameters that were not provided will come back as `undefined`.
-
-```
-Routing.map("#/users(/:user_id)")
-       .to(function(){
-           var user_id = 0; // set a default here
-           if (typeof (this.params["user_id"]) !== "undefined") {
-               user_id = this.params["user_id"].value;
-           }
-       });
-```
-
-The above route will match both of the following:
-
-```
-#/users    // Your "user_id" parameter will be undefined.
-#/users/7  // Your "user_id" parameter will be set to "7".
-```
 
 ## Aspect Oriented Programming ##
 In addition to defining methods that will be executed when a route is activated, you can define methods that will be called before a route is activated, and after a route is left. This can be done via the `before` and `leaving` methods respectively. They work exactly the same as the `to` method:
 
 ```
 // Let's add an `before` method to one of our routes
-Routing.map("#/my/first/route")
+Routing.map("#!/my/first/route")
        .before(function(){
            alert("Enter, minions!");
        });
@@ -133,7 +73,7 @@ Routing.map("#!/hashbang/route")
 In some cases, you may want to perform multiple actions before an action is taken, and depending on their results, cancel the action altogether. For this reason, Routing.js supports multiple `before` actions, which can be assigned individually or as an array:
 
 ```
-Routing.map("#/my/first/route")
+Routing.map("#!/my/first/route")
        .before(function(){
            alert("First one!");
        })
@@ -147,7 +87,7 @@ Routing.map("#/my/first/route")
            }
        ]);
     
-Routing.map("#/my/first/route")
+Routing.map("#!/my/first/route")
        .to(function(){
            alert("Action!")
        });
@@ -158,7 +98,7 @@ The methods are executed first-in-first-out, and if any of them returns false, t
 The `before` method will also be passed the route parameters.
 
 ```
-Routing.map("#/my/route/:user_id")
+Routing.map("#!/my/route/:user_id")
        .before(function() {
            var user_id = this.params["user_id"];
            if (user_id == 0) {
@@ -173,7 +113,7 @@ Routing.map("#/my/route/:user_id")
 Similar to `before`, Routing.js allows the specifying of _a_ method which will be called when a route is being left, _i.e._, when a subsequent route is called. Unlike `before`, `leaving` allows only a singular method to be specified.
 
 ```
-Routing.map("#/my/first/route")
+Routing.map("#!/my/first/route")
        .to(do_page_1)
        .leaving(do_clearup);
 ```
@@ -198,7 +138,7 @@ And also, as with the route-specific `before` method, the global `before` method
 If a user were to land on your page without a route defined, you can force them to use a root route. This route will be automatically selected on page load:
 
 ```
-Routing.root("#/home");
+Routing.root("#!/home");
 ```
 
 ## Fallback Method ##
@@ -211,7 +151,7 @@ Routing.fallback(function(){
 ```
 
 ## Automatic Dispatching ##
-If a user gets to your page with an already defined route (for example, the click a referral link with the href of "www.yoursite.com/media#download"), Routing.js will automatically find and execute the appropriate route methods.
+If a user gets to your page with an already defined route (for example, the click a referral link with the href of "www.yoursite.com/media#!/download"), Routing.js will automatically find and execute the appropriate route methods.
 
 ## Listen Carefully ##
 You can define routes all day long, but if you don't tell us to listen for them, nothing's going to happen. Once you've defined your routes, start the listener up by simply typing:
