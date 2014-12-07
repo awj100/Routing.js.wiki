@@ -32,9 +32,9 @@ The above example will match any of the following routes
 #!/users/27        // name = "27"
 ```
 
-### Retrieving a parameter ###
+### Retrieving a Parameter Object ###
 
-Each parameter exists as a property of the `params` object, and can consequently be obtained using
+Each parameter object exists as a property of the `params` object, and can consequently be obtained using
 
 ```
 var my_param = this.params["param-name"];
