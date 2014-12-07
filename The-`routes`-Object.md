@@ -1,6 +1,6 @@
 `Routing.routes` exposes an object with the following members:
 
-* before
+* [before](#user-content-before)
 * cache
 * current
 * defined
