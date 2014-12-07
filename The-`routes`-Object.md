@@ -14,7 +14,7 @@ Here follows a description of each member
 ### before ###
 An array of functions which will be called (in order) before the functions mapped to each route are called.
 
-While it is possible to add a _before_ function to a specific route by using `route().before()`the `before` functions attached to the `routes` object will be called prior to _every_ route.
+While it is possible to add a _before_ function to a specific route by using `route().before()`, the `before` functions attached to the `routes` object will be called prior to _every_ route.
 
 Furthermore, any route-specific `before` functions (_i.e._, those functions attached directly to the route) will be called prior to the global `before` functions (_i.e._, those functions attached to the `routes` object).
 
@@ -37,7 +37,7 @@ Contains the `route` object used for fallback routes, _i.e._ the route which is 
 ### leaving ###
 A function which will be called when a route is being navigated away from.
 
-While it is possible to add a _leaving_ function to a specific route by using `route().leaving()`the `leaving` function attached to the `routes` object will be called upon leaving _every_ route.
+While it is possible to add a _leaving_ function to a specific route by using `route().leaving()`, the `leaving` function attached to the `routes` object will be called upon leaving _every_ route.
 
 Furthermore, any route-specific `leaving` function (_i.e._, a function attached directly to the route) will be called prior to the global `leaving` function (_i.e._, a function attached to the `routes` object).
 
