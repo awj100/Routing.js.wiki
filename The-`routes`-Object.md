@@ -18,7 +18,7 @@ While it is possible to add a _before_ function to a specific route by using `ro
 
 Furthermore, any route-specific `before` functions (_i.e._, those functions attached directly to the route) will be called prior to the global `before` functions (_i.e._, those functions attached to the `routes` object).
 
-Similar to `route( ).before( )`, `routes.before( )` may be passed a single function or an array of functions which will later be called in the same order as specified in the array.
+Similar to `route( ).before( )` (which is route-specific), the global `routes.before( )` may be passed a single function or an array of functions which will later be called in the same order as specified in the array.
 
 ### cache ###
 This is an array of previously-called paths and the corresponding `route` object and an object detailing the parameters parsed from said route.
