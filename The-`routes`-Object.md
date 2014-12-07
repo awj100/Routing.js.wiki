@@ -1,13 +1,13 @@
 `Routing.routes` exposes an object with the following members:
 
 * [before](#user-content-before)
-* cache
-* current
-* defined
-* fallback
-* leaving
-* previous
-* root
+* [cache](#user-content-cache)
+* [current](#user-content-current)
+* [defined](#user-content-defined)
+* [fallback](#user-content-fallback)
+* [leaving](#user-content-leaving)
+* [previous](#user-content-previous)
+* [root](#user-content-root)
 
 Here follows a description of each member
 
