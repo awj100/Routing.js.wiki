@@ -37,7 +37,7 @@ The above example will match any of the following routes
 Each parameter object exists as a property of the `params` object, and can consequently be obtained using
 
 ```
-var my_param = this.params["param-name"];
+var my_param = this.params["myParam"];
 ```
 or, if the parameter name meets the [requirements of a JavaScript property name](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Property_Accessors),
 ```
@@ -47,9 +47,9 @@ var my_param = this.params.myParam;
 
 ### The `param` object ###
 
-Each property on the `params` object is itself an object with the following properties:
+Each property on the `params` object is itself a Parameter object with the following properties:
 
-* `value`: this is a string value containing the parameter segment as it appeared in the URL.
+* `value`: this is a *string value* containing the parameter segment as it appeared in the URL. **Routing.js** does not expend any effort determining what might the correct type of the URL parameter in case the exact type is not needed. Besides, JavaScript being both [weakly](https://en.wikipedia.org/wiki/Programming_language#Weak_and_strong_typing) and [dynamically typed](https://en.wikipedia.org/wiki/Programming_language#Static_versus_dynamic_typing) means that this initial type is not rigidly held to.
 * `hasChanged`: A boolean property indicating whether this parameter has changed its value since the previous route. This will always be `true` if the route has changed, but in instances where the route is the same but with a modified parameter(s), this property reflects whether this parameter has been modified.
 
 For example, consider the following route
@@ -137,7 +137,7 @@ to see a list of records, or a user navigating to
 
 to see the record in "my-log" with the corresponding ID of "723".
 
-Now, let's suppose you want the URL in the browser's address bar to change each time the user clicks or scrolls to another record in the list. Normally this change to the `document.location.href` would cause Routing.js to trigger the function referenced in the `to` handler, but it's possible to instruct Routing.js to allow specific changes to be made to the URL _without_ triggering the code which rendered the collection of records.
+Now, let's suppose you want the URL in the browser's address bar to change each time the user clicks or scrolls to another record in the list. Normally this change to the `document.location.href` would cause **Routing.js** to trigger the function referenced in the `to` handler, but it's possible to instruct **Routing.js** to allow specific changes to be made to the URL _without_ triggering the code which rendered the collection of records.
 
 To do this we'll make use of a `before` filter.
 
