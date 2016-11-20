@@ -13,6 +13,7 @@ Routing.refresh();
 ```
 
 
+
 ### build ###
 `build` returns the supplied route template populated with the supplied parameters. This can be useful when a URL is needed, perhaps for hyperlinks or perhaps in the JavaScript behind the webpage.
 
