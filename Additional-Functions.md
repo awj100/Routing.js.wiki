@@ -24,9 +24,9 @@ var params = {
         userId: 123,
         page: 1
     },
-    routeTemplate = "#!/user-details/:userId(:/page)",  
+    routeTemplate = "#!/user-details/:userId(:/page)";
 
-    populatedRoute = Routing.build(routeTemplate, params);    // returns: #!/user-details/123/1
+    populatedRoute = Routing.build(routeTemplate, params); // #!/user-details/123/1
 ```
 
 `build` contains some options:
@@ -36,7 +36,7 @@ The default value is `true`.
 The above example may be modified:  
   
     ```
-    var populatedRoute = Routing.build(routeTemplate, params, false);    // returns: user-details/123/1
+    var populatedRoute = Routing.build(routeTemplate, params, false); // user-details/123/1
     ```  
 
 If the route template contains a segment which has no corresponding property in the `params` argument then one of two things can happen:
@@ -47,7 +47,7 @@ If the route template contains a segment which has no corresponding property in 
 var params = {},
     routeTemplate = "#!/user-details/:userId(:/page)"  
 
-    populatedRoute = Routing.build(routeTemplate, params);    // returns: #!/user-details/undefined
+    populatedRoute = Routing.build(routeTemplate, params); // #!/user-details/undefined
 ```  
 
 In the above example,
